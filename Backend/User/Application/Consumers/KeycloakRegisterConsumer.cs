@@ -30,6 +30,9 @@ public class KeycloakRegisterConsumer : IConsumer<KeycloakRegister>
             return;
 
         _db.Users.Add(result.Value!);
+
+        await context.Publish<UserCreated>(new { Id = result.Value!.Id, UserName = result.Value!.UserName}, context.CancellationToken);
+
         await _db.SaveChangesAsync(context.CancellationToken);
     }
 }
