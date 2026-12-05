@@ -18,7 +18,7 @@ public sealed class SearchUsersHandler : IRequestHandler<SearchUsersQuery, Resul
         if (string.IsNullOrWhiteSpace(request.SearchTerm))
             return Result<SearchUsersResponse>.Failure("Имя пользователя не может быть пустым");
 
-        var result = await userSearchService.SearchAsync(request.SearchTerm, request.PageNumber, request.PageSize, cancellationToken);
+        var result = await userSearchService.SearchAsync(request.SearchTerm, request.Page, request.PageSize, cancellationToken);
         if(result.IsFailure)
             return Result<SearchUsersResponse>.Failure(result.Error!);
 

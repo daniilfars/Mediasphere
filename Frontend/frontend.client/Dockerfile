@@ -6,4 +6,4 @@ COPY . .
 RUN chown -R node:node /usr/src/app
 EXPOSE 3000
 USER node
-CMD ["npm", "run", "dev", "--", "--host", "--port", "3000"]
+CMD ["sh", "-c", "rm -rf node_modules/.vite && npm run dev -- --host --port 3000"]   
