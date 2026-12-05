@@ -1,0 +1,27 @@
+.search-users-list {
+    max-width: 100%;
+    width: 600px;
+    margin: 0 auto;
+    margin-top: 16px;
+    margin-bottom: 16px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    font-size: 18px;
+    background-color: var(--element-bg);
+}
+
+.search-users-container {
+    display: flex;
+    justify-content: space-between;
+    margin-right: 10px;
+    margin-left: 10px;
+    margin-top: 10px;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-h);
+}
+
+.search-result-not-found {
+    text-align: center;
+}
