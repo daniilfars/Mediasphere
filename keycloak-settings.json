@@ -816,18 +816,18 @@
       "clientId": "react-frontend",
       "name": "React Frontend",
       "description": "SPA для mediasphere",
-      "rootUrl": "http://localhost:63250",
+      "rootUrl": "http://localhost:3000",
       "adminUrl": "",
-      "baseUrl": "http://localhost:63250",
+      "baseUrl": "http://localhost:3000",
       "surrogateAuthRequired": false,
       "enabled": true,
       "alwaysDisplayInConsole": true,
       "clientAuthenticatorType": "client-secret",
       "redirectUris": [
-        "http://localhost:63250/*"
+        "http://localhost:3000/*"
       ],
       "webOrigins": [
-        "http://localhost:63250"
+        "http://localhost:3000"
       ],
       "notBefore": 0,
       "bearerOnly": false,
@@ -843,7 +843,7 @@
         "realm_client": "false",
         "oidc.ciba.grant.enabled": "false",
         "backchannel.logout.session.required": "true",
-        "post.logout.redirect.uris": "http://localhost:63250/*",
+        "post.logout.redirect.uris": "http://localhost:3000/*",
         "oauth2.device.authorization.grant.enabled": "false",
         "display.on.consent.screen": "false",
         "pkce.code.challenge.method": "S256",
