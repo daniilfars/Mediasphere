@@ -38,7 +38,7 @@ export default function SearchPage() {
             <ul className="search-users-list">
                 <div className="search-users-container">
                     <p>Люди</p>
-                    <Link>Показать всех</Link>
+                    <Link to="/people" state={ {searchQuery: query} }>Показать всех</Link>
                 </div>
 
                 {users.map(user => (
