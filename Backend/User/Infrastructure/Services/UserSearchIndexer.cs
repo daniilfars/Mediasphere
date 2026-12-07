@@ -1,7 +1,6 @@
 ﻿using Application.Interfaces;
 using Application.Models;
 using Elastic.Clients.Elasticsearch;
-using Microsoft.Extensions.Logging;
 
 namespace Infrastructure.Services;
 

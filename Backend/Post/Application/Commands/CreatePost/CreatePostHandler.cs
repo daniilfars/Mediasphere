@@ -1,7 +1,9 @@
 ﻿using Application.Interfaces;
 using Domain;
+using MassTransit;
 using MediatR;
 using Microsoft.Extensions.Logging;
+using Shared.Contracts;
 using Shared.Domain;
 
 namespace Application.Commands.CreatePost;
@@ -11,12 +13,14 @@ public sealed class CreatePostHandler : IRequestHandler<CreatePostCommand, Resul
     private readonly IPostDbContext _context;
     private readonly IImageStorageService _imageStorageService;
     private readonly ILogger<CreatePostHandler> _logger;
+    private readonly IPublishEndpoint _publishEndpoint;
 
-    public CreatePostHandler(IPostDbContext context, IImageStorageService imageStorageService, ILogger<CreatePostHandler> logger)
+    public CreatePostHandler(IPostDbContext context, IImageStorageService imageStorageService, ILogger<CreatePostHandler> logger, IPublishEndpoint publishEndpoint)
     {
         _context = context;
         _imageStorageService = imageStorageService;
         _logger = logger;
+        _publishEndpoint = publishEndpoint;
     }
 
     public async Task<Result<CreatePostResponse>> Handle(CreatePostCommand request, CancellationToken cancellationToken)
@@ -58,6 +62,17 @@ public sealed class CreatePostHandler : IRequestHandler<CreatePostCommand, Resul
             }
 
             _context.Posts.Add(post);
+            await _publishEndpoint.Publish<PostCreated>(new {
+                Id = post.Id,
+                AuthorId = post.AuthorId,
+                UserName = post.UserName,
+                Content = post.Content,
+                Likes = post.Likes,
+                Comments = post.Comments,
+                ImageUrl = post.ImageUrl,
+                CreatedAt = post.CreatedAt
+            });
+
             await _context.SaveChangesAsync(cancellationToken);
 
             return Result<CreatePostResponse>.Success(new CreatePostResponse(post.Id, post.AuthorId, post.UserName, post.Content, post.Likes, post.ImageUrl, post.CreatedAt));

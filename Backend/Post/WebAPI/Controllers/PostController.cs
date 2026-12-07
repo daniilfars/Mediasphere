@@ -5,6 +5,7 @@ using Application.Commands.UploadPostImage;
 using Application.Queries.GetPostById;
 using Application.Queries.GetPosts;
 using Application.Queries.GetPostsByAuthorId;
+using Application.Queries.SearchPosts;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -66,6 +67,18 @@ public class PostController : ControllerBase
     public async Task<ActionResult<GetPostsResponse>> GetPosts([FromQuery] GetPostsQuery query)
     {
         var result = await _mediator.Send(query);
+
+        return Ok(result.Value);
+    }
+
+    // GET: api/post
+    [HttpGet("search")]
+    public async Task<ActionResult<SearchPostsResponse>> GetPostById([FromQuery] SearchPostsQuery query)
+    {
+        var result = await _mediator.Send(query);
+
+        if (result.IsFailure)
+            return NotFound(result.Error);
 
         return Ok(result.Value);
     }

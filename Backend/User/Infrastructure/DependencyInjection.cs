@@ -18,7 +18,7 @@ public static class DependencyInjection
     public static IServiceCollection AddUserInfrastructure(this IServiceCollection services, IConfiguration configuration)
     {
         var elasticUri = configuration.GetConnectionString("Elasticsearch") ?? throw new InvalidOperationException("ConnectionStrings:Elasticsearch не найден"); ;
-        
+
         var settings = new ElasticsearchClientSettings(new Uri(elasticUri))
             .DefaultMappingFor<UserSearchDocument>(m => m
                 .IndexName(UserIndex.Name)
