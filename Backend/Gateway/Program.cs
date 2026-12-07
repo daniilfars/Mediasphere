@@ -82,6 +82,51 @@ app.MapGet("api/feed", async (Guid? authorId, int? page, int? pageSize, System.S
     ));
 });
 
+app.MapGet("api/search-posts", async (string searchTerm, int? page, int? pageSize, System.Security.Claims.ClaimsPrincipal user, IHttpClientFactory httpClientFactory, LikeService.LikeServiceClient likeClient, ILogger<Program> logger) =>
+{
+    if (string.IsNullOrWhiteSpace(searchTerm)) return Results.BadRequest("Поисковый термин не может быть пустым");
+
+    var httpClient = httpClientFactory.CreateClient();
+    GetPostsResponse? response;
+    try
+    {
+        response = await httpClient.GetFromJsonAsync<GetPostsResponse>($"http://post-api:8080/api/post/search?SearchTerm={searchTerm}&Page={page ?? 1}&PageSize={pageSize ?? 10}");
+    }
+    catch (Exception ex)
+    {
+        logger.LogError(ex, "Ошибка при запросе к post-api");
+        return Results.Problem("Не удалось получить посты", statusCode: 502);
+    }
+
+    if (response is null || response.Posts == null || response.Posts.Count == 0)
+        return Results.NoContent();
+
+    var userId = user.FindFirst("sub")?.Value;
+
+    var likes = new Dictionary<string, bool>();
+
+    if (!string.IsNullOrWhiteSpace(userId))
+    {
+        var request = new CheckLikesRequest { UserId = userId, TargetType = TargetType.Post };
+        request.ContentIds.AddRange(response.Posts.Select(x => x.Id.ToString()));
+
+        try
+        {
+            var res = await likeClient.CheckLikesAsync(request);
+            likes = res.Results.ToDictionary(l => l.ContentId, l => l.IsLiked);
+        }
+        catch (Exception ex)
+        {
+            logger.LogError(ex, "Не удалось получить лайки на постах через gRPC");
+        }
+    }
+
+    return Results.Ok(new FeedDto(
+        response.Posts.ConvertAll(p => new PostDto(p.Id, p.AuthorId, p.UserName, p.Content, p.Likes, p.Comments, p.ImageUrl, p.CreatedAt, likes.TryGetValue(p.Id.ToString(), out var isLiked) && isLiked)),
+        response.TotalCount, response.Page, response.PageSize
+    ));
+});
+
 app.MapGet("api/comments", async (Guid postId, int? page, int? pageSize, System.Security.Claims.ClaimsPrincipal user, IHttpClientFactory httpClientFactory, LikeService.LikeServiceClient likeClient, ILogger<Program> logger) =>
 {
     var httpClient = httpClientFactory.CreateClient();

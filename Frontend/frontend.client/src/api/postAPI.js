@@ -4,6 +4,9 @@ export const postAPI = {
     getAll: (page = 1, pageSize = 10) =>
         request(`/Feed?page=${page}&pageSize=${pageSize}`),
 
+    searchPosts: (searchTerm, page = 1, pageSize = 10) => 
+        request(`/search-posts?searchTerm=${searchTerm}&page=${page}&pageSize=${pageSize}`),
+
     getById: (id) => 
         request(`/Post/${id}`),
 

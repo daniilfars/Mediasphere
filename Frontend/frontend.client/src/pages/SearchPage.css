@@ -1,4 +1,4 @@
-.search-users-list {
+.search-users-section {
     max-width: 100%;
     width: 600px;
     margin: 0 auto;
@@ -17,6 +17,17 @@
     margin-right: 10px;
     margin-left: 10px;
     margin-top: 10px;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-h);
+}
+
+.search-posts-link {
+    display: block;
+    width: fit-content;
+    margin: 0 auto;
+    margin-top: 15px;
+    margin-bottom: 10px;
     font-size: 20px;
     font-weight: 700;
     color: var(--text-h);

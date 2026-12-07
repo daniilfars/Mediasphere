@@ -35,22 +35,25 @@ export default function SearchPage() {
 
     return (
         <div className="container search-container">
-            <ul className="search-users-list">
+            <section className="search-users-section">
                 <div className="search-users-container">
-                    <p>Люди</p>
-                    <Link to="/people" state={ {searchQuery: query} }>Показать всех</Link>
+                    <h2>Люди</h2>
+                    <Link to="/people" state={{ searchQuery: query }}>Показать всех</Link>
                 </div>
+                <ul className="search-users-list">
+                    {users.map(user => (
+                        <li key={user.id} className="search-users-item">
+                            <UserCard user={user} />
+                        </li>
+                    ))}
+                </ul>
+                <Link className="search-posts-link" to="/search-posts-result" state={{ searchQuery: query }}>Показать посты</Link>
+            </section>
 
-                {users.map(user => (
-                    <li key={user.id} className="search-users-item">
-                        <UserCard user={user}/>
-                    </li>
-                ))}
-            </ul>
 
             {isLoading && <div className="follow-loading">Загрузка...</div>}
             {error && <div className="follow-error">Ошибка: {error}</div>}
-            {!isLoading && !error && users.length === 0 && <div className="search-result-not-found">Результат не найден</div>}
+            {!isLoading && !error && users.length === 0 && <div className="search-result-not-found">Пользователи не найдены</div>}
         </div>
     )
 }

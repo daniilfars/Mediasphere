@@ -8,6 +8,7 @@ import Followings from '../pages/Followings';
 import PostComments from '../pages/PostComments';
 import SearchPage from '../pages/SearchPage';
 import PeoplePage from '../pages/PeoplePage';
+import SearchPosts from '../pages/SearchPosts';
 
 export default function AppRouter() {
   return (
@@ -21,6 +22,7 @@ export default function AppRouter() {
       <Route path="/followings/:userName/:id" element={<Followings />} />
       <Route path="/search-results" element={<SearchPage/>} />
       <Route path="/people" element={<PeoplePage/>} />
+      <Route path="/search-posts-result" element={<SearchPosts/>} />
     </Routes>
   );
 }
